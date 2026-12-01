@@ -1,0 +1,90 @@
+:root {
+  --paper: #F7FAFC;
+  --ink: #17150F;
+  --muted: rgba(23, 21, 15, 0.68);
+  --rule: rgba(23, 21, 15, 0.14);
+  --amber: #e0a53b;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --font-body: "Open Sans", system-ui, sans-serif;
+  --font-head: "Fraunces", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 5vw, 3rem) 5rem;
+}
+
+.hero { margin-bottom: 3.5rem; }
+
+h1 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+
+h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin: 2.6rem 0 0.9rem;
+}
+
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
+
+p { max-width: 42rem; }
+
+.start {
+  display: inline-block;
+  margin-top: 1.8rem;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 4px;
+  padding: 0.7rem 1.4rem;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.start:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--amber); }
+
+.hint { margin-top: 0.8rem; font-size: 0.92rem; color: var(--muted); }
+
+.topics { list-style: none; counter-reset: topic; border-top: 1px solid var(--rule); }
+.topics li {
+  counter-increment: topic;
+  display: grid;
+  grid-template-columns: 2.2rem 13rem 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.topics li::before { content: counter(topic, decimal-leading-zero); font-size: 0.85rem; color: var(--muted); }
+.topics a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.topics a:hover { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+.topics span { color: var(--muted); font-size: 0.95rem; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .topics li { grid-template-columns: 2rem 1fr; }
+  .topics span { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start { transition: none; }
+}

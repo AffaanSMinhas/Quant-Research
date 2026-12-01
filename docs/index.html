@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant maths, intuitively</title>
+  <meta name="description" content="An animated explainer of the maths behind quantitative finance: returns, logs, distributions, correlation, portfolio risk, PCA and the spectral theorem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Quant maths, intuitively</h1>
+      <p class="lede">
+        An animated walk from a single wandering price to portfolio risk, PCA and
+        the spectral theorem. Each idea is built on screen one step at a time, with
+        the formula, the line of Python that computes it, and the linear algebra
+        underneath.
+      </p>
+      <a class="start" href="learning.html">Start the explainer &rarr;</a>
+      <p class="hint">Scroll, use the arrow keys, or press the buttons on screen.</p>
+    </header>
+
+    <section aria-labelledby="topics-title">
+      <h2 id="topics-title">Jump to a topic</h2>
+      <ol class="topics">
+        <li><a href="learning.html#Differencing">Differencing</a><span>why we stop looking at the price and look at its changes</span></li>
+        <li><a href="learning.html#Returns">Returns</a><span>percentage returns, their flaw, and log returns</span></li>
+        <li><a href="learning.html#Why%20e">Why e</a><span>continuous compounding and the clean slope of ln(x)</span></li>
+        <li><a href="learning.html#Distributions">Distributions</a><span>from dice rolls to the shape of daily returns</span></li>
+        <li><a href="learning.html#Volatility%20(%CF%83)">Volatility (&sigma;)</a><span>standard deviation built by hand, then z-scores</span></li>
+        <li><a href="learning.html#Correlation">Correlation</a><span>covariance, levelling by &sigma;, and the correlation matrix</span></li>
+        <li><a href="learning.html#Building%20a%20portfolio">Building a portfolio</a><span>w&#7488;&Sigma;w, diversification and the efficient frontier</span></li>
+        <li><a href="learning.html#PCA">PCA</a><span>the few directions that explain most of the movement</span></li>
+        <li><a href="learning.html#Linear%20algebra%20bridge">Linear algebra bridge</a><span>eigenvectors and the spectral theorem behind PCA</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="built-title">
+      <h2 id="built-title">How it is built</h2>
+      <p>
+        Plain JavaScript and the HTML canvas, with no framework. The timeline is data:
+        a Python authoring script generates every scene, and computes every number
+        the site shows (sample statistics, the efficient frontier, PCA variance
+        shares) from the data rather than typing it in. The browser code only draws,
+        through a registry of small chart modes. The prices and returns are simulated
+        for teaching.
+      </p>
+    </section>
+
+    <section aria-labelledby="more-title">
+      <h2 id="more-title">Also in this repository</h2>
+      <p>
+        Two Python projects apply the same maths to market data:
+        <strong>portfolio-risk-model</strong>, a tested pipeline for covariance risk,
+        portfolio optimisation, PCA and out-of-sample validation; and
+        <strong>pairs-trading-cointegration</strong>, an Engle&ndash;Granger study of
+        Coca-Cola and PepsiCo with a backtest and structural-break tests. Each has its
+        own README in its folder.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

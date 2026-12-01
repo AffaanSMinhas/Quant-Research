@@ -1,0 +1,15 @@
+{
+  "name": "quant-maths-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animated explainer of the maths behind quantitative finance.",
+  "type": "module",
+  "scripts": {
+    "scenes": "python3 scenes/build_scenes.py",
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

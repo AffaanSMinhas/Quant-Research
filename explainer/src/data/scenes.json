@@ -1,0 +1,3816 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "topic": "Differencing",
+   "description": "A simulated price, moving — going nowhere in particular. Just a line, drifting.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "primitives": [
+     "line"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 0,
+     "diffView": 0,
+     "stream": 1
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s2",
+   "topic": null,
+   "description": "We want to find patterns in this line — and for that we reach for mathematical and statistical tools.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "primitives": [
+     "line"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 0,
+     "diffView": 0,
+     "stream": 1
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s3",
+   "topic": null,
+   "description": "But the raw price is awkward for those tools. Its level drifts with no fixed centre, so ‘how big is a typical move?’ has no stable answer.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "primitives": [
+     "line"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 0,
+     "diffView": 0,
+     "stream": 1
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s4",
+   "topic": null,
+   "description": "We need it stationary — statistically the same from one stretch to the next, hovering around a fixed centre. The way there is to stop watching the price itself and watch how much it changes.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "primitives": [
+     "line"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 0,
+     "diffView": 0,
+     "stream": 1
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s5",
+   "topic": null,
+   "description": "Let’s look at it as bars — the same information, in a shape we can pull apart.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "primitives": [
+     "line",
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 1
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s6",
+   "topic": null,
+   "description": "Take this one bar. Call it p.",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 0,
+     "pickP": 1
+    },
+    "yLabel": "Price",
+    "pick": {
+     "index": "mid"
+    }
+   },
+   "formula": [
+    {
+     "t": "p",
+     "c": "p"
+    }
+   ],
+   "codeNote": {
+    "python": "p = prices[t]",
+    "explain": "One price at time t — a single element of the list."
+   }
+  },
+  {
+   "id": "s7",
+   "topic": null,
+   "description": "It sits at position t, so we’ll write it p(t).",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 0,
+     "pickP": 1
+    },
+    "yLabel": "Price",
+    "pick": {
+     "index": "mid"
+    }
+   },
+   "formula": [
+    {
+     "t": "p",
+     "c": "p"
+    },
+    {
+     "t": "(t)",
+     "c": "p"
+    }
+   ],
+   "codeNote": {
+    "python": "p_t = prices[t]",
+    "explain": "Indexing by t names the moment."
+   }
+  },
+  {
+   "id": "s8",
+   "topic": null,
+   "description": "Now take the bar just behind it — p(t−1), the price one step earlier.",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 0,
+     "pickP": 1,
+     "pickPrev": 1
+    },
+    "yLabel": "Price",
+    "pick": {
+     "index": "mid"
+    }
+   },
+   "formula": [
+    {
+     "t": "p(t)",
+     "c": "p"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "prev"
+    }
+   ],
+   "codeNote": {
+    "python": "p_prev = prices[t-1]",
+    "explain": "t-1 steps back one moment in the list."
+   }
+  },
+  {
+   "id": "s9",
+   "topic": null,
+   "description": "Subtract the one before from this one. The result — the change — we call r(t).",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 0,
+     "pickP": 1,
+     "pickPrev": 1,
+     "subtract": 1
+    },
+    "yLabel": "Price",
+    "pick": {
+     "index": "mid"
+    }
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "p(t)",
+     "c": "p"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "prev"
+    }
+   ],
+   "codeNote": {
+    "python": "r_t = prices[t] - prices[t-1]",
+    "explain": "The difference: how much price moved in one step."
+   }
+  },
+  {
+   "id": "s10",
+   "topic": null,
+   "description": "Now apply that everywhere — every bar becomes its own change from the moment before.",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 0,
+     "diffAll": 1
+    },
+    "yLabel": "Change"
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "ink"
+    }
+   ],
+   "generalize": true,
+   "codeNote": {
+    "python": "import numpy as np\nr = np.diff(prices)",
+    "explain": "np.diff does it across the whole array at once."
+   }
+  },
+  {
+   "id": "s11",
+   "topic": null,
+   "description": "There it is: a series that hovers around a stable centre (the average step, called the drift) — differencing, our first attempt. But it has a catch we’ll hit in a moment: this raw change can’t tell us how BIG a move really is.",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Change"
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "ink"
+    }
+   ],
+   "generalize": true
+  },
+  {
+   "id": "s12",
+   "topic": "Returns",
+   "description": "We have change that hovers around a stable centre. But what does a change of +1 actually MEAN? Is it the same for a £1 stock and a £100 stock? That flaw sends us looking for a better measure of change.",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Change"
+   }
+  },
+  {
+   "id": "s13",
+   "topic": null,
+   "description": "Zoom in on two prices — one small, one large.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "twoPrice",
+    "state": {},
+    "two": {
+     "small": 1,
+     "large": 8
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s14",
+   "topic": null,
+   "description": "Add 1 to the small one. It doubles — a huge move.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "twoPrice",
+    "state": {
+     "addSmall": 1
+    },
+    "two": {
+     "small": 1,
+     "large": 8
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s15",
+   "topic": null,
+   "description": "Add the same 1 to the large one. It barely stirs.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "twoPrice",
+    "state": {
+     "addSmall": 1,
+     "addLarge": 1
+    },
+    "two": {
+     "small": 1,
+     "large": 8
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s16",
+   "topic": null,
+   "description": "Same absolute change, totally different meaning. The fix: measure change RELATIVE to where it started. The moment we do that, ‘change’ becomes a RETURN — a move judged against its starting point.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "twoPrice",
+    "state": {
+     "addSmall": 1,
+     "addLarge": 1,
+     "proportion": 1
+    },
+    "two": {
+     "small": 1,
+     "large": 8
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "change measured relative to its start = a RETURN",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "topic": null,
+   "description": "Answer one: the percentage return. Measure change as a proportion — a percentage of where it started.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 100,
+     "new": 110
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s17b",
+   "topic": null,
+   "description": "We take the new value — where the price ended up.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 100,
+     "new": 110,
+     "showNew": true
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "new value",
+     "c": "p",
+     "pulse": true
+    }
+   ],
+   "formula": [
+    {
+     "t": "p(t)",
+     "c": "p"
+    }
+   ]
+  },
+  {
+   "id": "s17c",
+   "topic": null,
+   "description": "And take away the old value — where it started.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 100,
+     "new": 110,
+     "showNew": true,
+     "showOld": true
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "new value",
+     "c": "p"
+    },
+    {
+     "t": "− old value",
+     "c": "prev",
+     "pulse": true
+    }
+   ],
+   "formula": [
+    {
+     "t": "p(t)",
+     "c": "p"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s17d",
+   "topic": null,
+   "description": "Then divide by the old value — that gives the change as a fraction of where it began.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 100,
+     "new": 110,
+     "showNew": true,
+     "showOld": true,
+     "showResult": true
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "( new value",
+     "c": "p"
+    },
+    {
+     "t": "− old value )",
+     "c": "prev"
+    },
+    {
+     "t": "÷ old value",
+     "c": "prev",
+     "pulse": true
+    }
+   ],
+   "formula": [
+    {
+     "t": "R =",
+     "c": "ink"
+    },
+    {
+     "t": "( p(t)",
+     "c": "p"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1) )",
+     "c": "prev"
+    },
+    {
+     "t": "÷",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "prev"
+    }
+   ],
+   "generalize": true,
+   "codeNote": {
+    "python": "R = (prices[t]-prices[t-1])/prices[t-1]",
+    "explain": "Change as a fraction of the start."
+   }
+  },
+  {
+   "id": "s18",
+   "topic": null,
+   "description": "So percentages are our fix. But before we trust them, we check: do they behave when chained over time?",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 100,
+     "new": 100,
+     "startLine": 100
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s19",
+   "topic": null,
+   "description": "Take a price of 100. Add 10% — it grows by a tenth of itself, up to 110.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 100,
+     "new": 110,
+     "showNew": true,
+     "startLine": 100
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "+10%",
+     "c": "p"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "topic": null,
+   "description": "Now reduce that by 10%. Ten percent of 110 is 11 — bigger than the 10 we added. So we drop to 99, below where we began.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 110,
+     "new": 99,
+     "showNew": true,
+     "startLine": 100
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "−10%",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "topic": null,
+   "description": "So +10% then −10% does NOT return you to the start. You land at 99, not 100 — the moves don’t cancel.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 110,
+     "new": 99,
+     "showNew": true,
+     "startLine": 100
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "+10%",
+     "c": "p"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "10%",
+     "c": "prev"
+    },
+    {
+     "t": "≠ start",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "topic": null,
+   "description": "This is the trap. The percentage return is a complete, usable return — but this one flaw (it doesn’t add cleanly over time) is why quants reach for a SECOND answer. Not a replacement of the idea — a better-behaved version.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pctDerive",
+    "state": {},
+    "pd": {
+     "old": 110,
+     "new": 99,
+     "showNew": true,
+     "startLine": 100
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s23",
+   "topic": null,
+   "description": "Answer two: the log return — same job as the percentage, but it adds. It starts with a growth factor: not the change, but the ratio of new to old. It answers ‘times what?’",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "growth factor = new ÷ old",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "topic": null,
+   "description": "100 going to 110 is ×1.10 — multiply by 1.10 to get there.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110
+     ],
+     "stepLabel": {
+      "txt": "×1.10",
+      "col": "amber",
+      "bar": 1
+     }
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "×1.10",
+     "c": "p"
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "topic": null,
+   "description": "110 going back to 100 is ×0.909 — multiply by 0.909 to return.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ],
+     "stepLabel": {
+      "txt": "×0.909",
+      "col": "blue",
+      "bar": 2
+     }
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "×0.909",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "topic": null,
+   "description": "Multiply the two ratios and you land home: 1.10 × 0.909 = 1. Ratios are scalings — a stretch of a stretch — so they combine by multiplying, and the two undo each other.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "×1.10",
+     "c": "p"
+    },
+    {
+     "t": "×",
+     "c": "ink"
+    },
+    {
+     "t": "0.909",
+     "c": "prev"
+    },
+    {
+     "t": "= 1",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "topic": null,
+   "description": "But growth factors still aren’t enough. They combine by multiplying — and statistics (means, variance, risk) is built on adding. We can’t just switch everything to multiplication; the maths needs a sum.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "stats needs +, growth factors give ×",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s27b",
+   "topic": null,
+   "description": "Here is the idea that makes logs work. Picture two number-worlds. INSIDE a log lives the multiplicative world — times, divide, powers. OUTSIDE lives the additive world — plus, minus. A log carries you from one to the other, and every operation drops one rung: × becomes +, ÷ becomes −.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "log = the translator: ",
+     "c": "ink"
+    },
+    {
+     "t": "×",
+     "c": "p"
+    },
+    {
+     "t": " becomes ",
+     "c": "ink"
+    },
+    {
+     "t": "+",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "topic": null,
+   "description": "So we need a tool that turns × into +. Take a quantity that multiplies, and get back something that adds. That tool is the logarithm.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "turn",
+     "c": "ink"
+    },
+    {
+     "t": "×",
+     "c": "p"
+    },
+    {
+     "t": "into",
+     "c": "ink"
+    },
+    {
+     "t": "+",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "topic": null,
+   "description": "Here is the cleanest way to see a log: a log is an exponent. Remember exponents — 10³ means 10×10×10. The exponent, 3, just counts how many times you multiply.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "a log is an exponent",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "topic": null,
+   "description": "And exponents have a rule: to multiply powers of the same base, you ADD the exponents. 10² × 10³ = 10⁵. Multiplying became adding — because exponents only ever stack by addition.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "10²",
+     "c": "p"
+    },
+    {
+     "t": "×",
+     "c": "ink"
+    },
+    {
+     "t": "10³",
+     "c": "prev"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "10⁵",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "topic": null,
+   "description": "So what IS a log? It answers: how many times do I multiply to reach a number? log₁₀(1000) = 3, because 10×10×10 = 1000. A log counts multiplications.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "log = how many multiplications",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "topic": null,
+   "description": "Picture it on a bar: its height is built from repeated multiplication. The log is simply the count of those steps — the exponent that produced the value.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "logCount",
+    "state": {},
+    "lc": {
+     "value": 1000,
+     "base": 10
+    },
+    "yLabel": "Value"
+   },
+   "descriptive": [
+    {
+     "t": "10 × 10 × 10 = 1000, so log = 3",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "topic": null,
+   "description": "And here is the magic — the exponent rule in disguise. Because a log IS the exponent, multiplying two numbers adds their logs: log(a×b) = log a + log b. Multiplying becomes adding.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "logCount",
+    "state": {},
+    "lc": {
+     "combine": true,
+     "a": 100,
+     "b": 10,
+     "base": 10
+    },
+    "yLabel": "Value"
+   },
+   "formula": [
+    {
+     "t": "log(a×b)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "log a",
+     "c": "p"
+    },
+    {
+     "t": "+",
+     "c": "ink"
+    },
+    {
+     "t": "log b",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s33b",
+   "topic": null,
+   "description": "The same rule works twice, and this is the key for returns. Multiply inside → add outside. DIVIDE inside → SUBTRACT outside. The operations flip together, because the log drops each one a rung.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "logCount",
+    "state": {},
+    "lc": {
+     "combine": true,
+     "a": 100,
+     "b": 10,
+     "base": 10
+    },
+    "yLabel": "Value"
+   },
+   "formula": [
+    {
+     "t": "ln(a×b) = ln a + ln b",
+     "c": "p"
+    },
+    {
+     "t": "  •  ",
+     "c": "ink"
+    },
+    {
+     "t": "ln(a÷b) = ln a − ln b",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "topic": null,
+   "description": "One thing to settle: the base. We used base 10 to count multiplications, but quants always use base e (≈ 2.718), written ‘ln’. Same idea — log counts multiplications — just a base that fits growth. We’ll see why shortly.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110,
+      100
+     ]
+    },
+    "yLabel": "Price"
+   },
+   "descriptive": [
+    {
+     "t": "base e, written ln",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "topic": null,
+   "description": "Now the log return. Two equal ways to see it. Way one: take the growth factor 1.10 and log it — ln(1.10) = 0.0953. We are logging the ratio itself, not any bar.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "additivity",
+    "state": {},
+    "add": {
+     "vals": [
+      100,
+      110
+     ],
+     "stepLabel": {
+      "txt": "×1.10",
+      "col": "amber",
+      "bar": 1
+     }
+    },
+    "yLabel": "Price"
+   },
+   "formula": [
+    {
+     "t": "ln(1.10)",
+     "c": "p"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "0.0953",
+     "c": "p"
+    }
+   ]
+  },
+  {
+   "id": "s36",
+   "topic": null,
+   "description": "Way two, the pipeline’s way: log EVERY price first. Watch the shape change — each bar’s height becomes ln(price). The tall price bars compress into log-price bars.",
+   "data": "prices",
+   "transform": "logPrice",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 0
+    },
+    "yLabel": "ln(price)"
+   },
+   "descriptive": [
+    {
+     "t": "every price → ln(price)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s37",
+   "topic": null,
+   "description": "Difference these log-prices once. By the identity, ln p(t) − ln p(t−1) = ln(p(t)÷p(t−1)) — the division IS the subtraction. So ‘log the growth factor’ and ‘difference the log-prices’ are the SAME single operation. Not a second differencing — pick either recipe, never both.",
+   "data": "prices",
+   "transform": "logPrice",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 0,
+     "stream": 0,
+     "pickP": 1,
+     "pickPrev": 1,
+     "subtract": 1
+    },
+    "yLabel": "ln(price)",
+    "pick": {
+     "index": "mid"
+    }
+   },
+   "formula": [
+    {
+     "t": "ln p(t)",
+     "c": "p"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t−1)",
+     "c": "prev"
+    },
+    {
+     "t": "= ln(p(t)÷p(t−1))",
+     "c": "ink"
+    }
+   ],
+   "descriptive": [
+    {
+     "t": "two recipes, one operation — pick either, never both",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s38",
+   "topic": null,
+   "description": "Apply it across every bar — one line of code. The result adds cleanly to zero over a round trip: the flaw that broke percentages is gone.",
+   "data": "prices",
+   "transform": "logReturn",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 0,
+     "diffAll": 1
+    },
+    "yLabel": "Log return"
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t−1)",
+     "c": "ink"
+    }
+   ],
+   "generalize": true,
+   "codeNote": {
+    "python": "r = np.diff(np.log(prices))",
+    "explain": "Log every price, then difference — one line."
+   }
+  },
+  {
+   "id": "s39",
+   "topic": null,
+   "description": "Log returns act like percentages for small moves but add correctly over time. This is the return quants actually use.",
+   "data": "prices",
+   "transform": "logReturn",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Log return"
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t−1)",
+     "c": "ink"
+    }
+   ],
+   "generalize": true
+  },
+  {
+   "id": "s40",
+   "topic": "Why e",
+   "description": "But why base e? Start with £1 growing 100% in a year. Compound it once: £1 becomes £2. Simple.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "compound",
+    "state": {},
+    "cmp": {
+     "n": 1
+    },
+    "yLabel": "Value"
+   }
+  },
+  {
+   "id": "s41",
+   "topic": null,
+   "description": "Now split the year into two half-steps of 50% each, compounding on itself. £1 → £2.25. Splitting finer earns a little more.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "compound",
+    "state": {},
+    "cmp": {
+     "n": 2
+    },
+    "yLabel": "Value"
+   }
+  },
+  {
+   "id": "s42",
+   "topic": null,
+   "description": "Twelve monthly steps: £2.61. Daily: £2.71. Each finer split adds less than the last — the gains are shrinking toward a ceiling.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "compound",
+    "state": {},
+    "cmp": {
+     "n": 12
+    },
+    "yLabel": "Value"
+   }
+  },
+  {
+   "id": "s43",
+   "topic": null,
+   "description": "Compound every instant — infinitely fine — and it converges exactly to 2.71828… That ceiling IS e. e is what continuous, smooth growth reaches.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "compound",
+    "state": {},
+    "cmp": {
+     "n": 365
+    },
+    "yLabel": "Value"
+   },
+   "descriptive": [
+    {
+     "t": "e = continuous growth",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s44",
+   "topic": null,
+   "description": "So ln — log base e — measures growth as if it compounds continuously, every instant. So a log return IS the continuously-compounded rate of growth between two prices. That’s the natural fit.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "compound",
+    "state": {},
+    "cmp": {
+     "n": 365
+    },
+    "yLabel": "Value"
+   },
+   "descriptive": [
+    {
+     "t": "ln = continuous rate of growth",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s45",
+   "topic": null,
+   "description": "And one clean gift. Plot y = ln(x). Its steepness at any point x is exactly 1/x — no messy constant, unlike every other base.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "slope",
+    "state": {},
+    "slp": {
+     "x": 2
+    },
+    "yLabel": "ln(x)"
+   },
+   "formula": [
+    {
+     "t": "slope of ln(x)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "1/x",
+     "c": "p"
+    }
+   ]
+  },
+  {
+   "id": "s46",
+   "topic": null,
+   "description": "That clean slope is why the calculus quants live in — the models that price options and measure risk — stays simple with ln. Any other base drags a constant through every equation. e removes it.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "slope",
+    "state": {},
+    "slp": {
+     "x": 4
+    },
+    "yLabel": "ln(x)"
+   },
+   "descriptive": [
+    {
+     "t": "clean derivative → clean calculus",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s47",
+   "topic": "Recap: the pipeline",
+   "description": "Let’s retrace the whole journey — why each step exists.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "primitives": [
+     "line"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 0,
+     "diffView": 0,
+     "stream": 1
+    },
+    "yLabel": "Price"
+   }
+  },
+  {
+   "id": "s48",
+   "topic": null,
+   "description": "The first step in shaping our data: raw price drifts with no centre, so we DIFFERENCE — each value minus the one before — giving change that hovers around a stable centre (the drift).",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Change"
+   },
+   "formula": [
+    {
+     "t": "p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s49",
+   "topic": null,
+   "description": "That raw change isn’t comparable, so we measure it RELATIVE to its start — a return. Two answers exist: the percentage return, and the log return.",
+   "data": "prices",
+   "transform": "difference",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Change"
+   },
+   "formula": [
+    {
+     "t": "(p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "p(t−1))",
+     "c": "ink"
+    },
+    {
+     "t": "÷ p(t−1)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s49b",
+   "topic": null,
+   "description": "The percentage return is comparable but doesn’t add over time. The log return fixes exactly that — same job, but additive — by logging the growth factor (which IS differencing the log-price).",
+   "data": "prices",
+   "transform": "logReturn",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Log return"
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t−1)",
+     "c": "ink"
+    }
+   ],
+   "generalize": true
+  },
+  {
+   "id": "s49c",
+   "topic": null,
+   "description": "Not stacked steps — successive answers to one question: measure change so it’s comparable AND additive. Differencing makes it stationary; the return makes it comparable; the log makes it additive. The log return does all three at once.",
+   "data": "prices",
+   "transform": "logReturn",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 1,
+     "diffAll": 1
+    },
+    "yLabel": "Log return"
+   },
+   "formula": [
+    {
+     "t": "r(t)",
+     "c": "ink"
+    },
+    {
+     "t": "=",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t)",
+     "c": "ink"
+    },
+    {
+     "t": "−",
+     "c": "ink"
+    },
+    {
+     "t": "ln p(t−1)",
+     "c": "ink"
+    }
+   ],
+   "generalize": true
+  },
+  {
+   "id": "s50",
+   "topic": "Distributions",
+   "description": "Before returns, one idea on its own: a distribution. Forget finance. Imagine rolling two dice, again and again, and writing down each total.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "values": [
+      7,
+      7,
+      8,
+      10,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      9,
+      10,
+      4,
+      8,
+      9,
+      7,
+      7,
+      7,
+      4,
+      4,
+      9,
+      10,
+      10,
+      10,
+      9,
+      5,
+      2,
+      6,
+      5,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      7,
+      9,
+      4,
+      11,
+      8
+     ],
+     "categories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "stacked": false,
+     "xLabel": "Dice total",
+     "countLabel": "Dice total"
+    }
+   }
+  },
+  {
+   "id": "s51",
+   "topic": null,
+   "description": "Here they are in the order we rolled them — roll 1, roll 2, roll 3, along the bottom, each dot’s height its total. Just noise over time, exactly like our returns. One roll tells us nothing.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "values": [
+      7,
+      7,
+      8,
+      10,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      9,
+      10,
+      4,
+      8,
+      9,
+      7,
+      7,
+      7,
+      4,
+      4,
+      9,
+      10,
+      10,
+      10,
+      9,
+      5,
+      2,
+      6,
+      5,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      7,
+      9,
+      4,
+      11,
+      8
+     ],
+     "categories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "stacked": false,
+     "xLabel": "Dice total",
+     "countLabel": "Dice total"
+    }
+   }
+  },
+  {
+   "id": "s52",
+   "topic": null,
+   "description": "So drop the time axis entirely. Stop asking ‘when did each happen’ and ask ‘how often did each value happen’. Re-place every roll by its value, and stack repeats into a column.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "values": [
+      7,
+      7,
+      8,
+      10,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      9,
+      10,
+      4,
+      8,
+      9,
+      7,
+      7,
+      7,
+      4,
+      4,
+      9,
+      10,
+      10,
+      10,
+      9,
+      5,
+      2,
+      6,
+      5,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      7,
+      9,
+      4,
+      11,
+      8
+     ],
+     "categories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "stacked": true,
+     "xLabel": "Dice total",
+     "countLabel": "How often"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "stack each value by how often it appears",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s53",
+   "topic": null,
+   "description": "That shape IS the distribution. The height of each column is how often that value happens. Totals near 7 pile up; 2 and 12 are rare. The shape tells you what to expect.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "values": [
+      7,
+      7,
+      8,
+      10,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      9,
+      10,
+      4,
+      8,
+      9,
+      7,
+      7,
+      7,
+      4,
+      4,
+      9,
+      10,
+      10,
+      10,
+      9,
+      5,
+      2,
+      6,
+      5,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      7,
+      9,
+      4,
+      11,
+      8
+     ],
+     "categories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "stacked": true,
+     "xLabel": "Dice total",
+     "countLabel": "How often"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "distribution = the shape of how often each value occurs",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s54",
+   "topic": null,
+   "description": "Why line the columns up smallest-to-largest? Because then distance across the axis is real — 7 and 8 sit close, 2 and 12 far apart. That ordering is what lets us later measure ‘how far from the middle’: the spread, and the rare tails at the edges.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "values": [
+      7,
+      7,
+      8,
+      10,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      9,
+      10,
+      4,
+      8,
+      9,
+      7,
+      7,
+      7,
+      4,
+      4,
+      9,
+      10,
+      10,
+      10,
+      9,
+      5,
+      2,
+      6,
+      5,
+      10,
+      9,
+      9,
+      9,
+      8,
+      9,
+      7,
+      9,
+      4,
+      11,
+      8
+     ],
+     "categories": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "stacked": true,
+     "xLabel": "Dice total (small → large)",
+     "countLabel": "How often"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "ordered by size → distance and tails become measurable",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s55",
+   "topic": null,
+   "description": "Now back to finance. Here are the log returns of our simulated price — a realistic random walk with about 1.1% daily volatility — bouncing over time. Same problem as the dice: in order, it’s just noise.",
+   "data": "prices",
+   "transform": "logReturn",
+   "render": {
+    "primitives": [
+     "bars"
+    ],
+    "window": 40,
+    "state": {
+     "barsAmt": 1,
+     "diffView": 1,
+     "stream": 0,
+     "diffAll": 1
+    },
+    "yLabel": "Log return"
+   }
+  },
+  {
+   "id": "s56",
+   "topic": null,
+   "description": "So do exactly what we did with the dice. Drop the time axis. Ask instead: how often does each size of return happen?",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return (small → large)",
+     "countLabel": "How often",
+     "ticks": "pct"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "stack returns by size",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s57",
+   "topic": null,
+   "description": "This shape is the return distribution. Small moves near the centre are common; big moves are rare. With enough data it bulges in the middle and thins at the edges — the bell shape.",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return",
+     "countLabel": "How often",
+     "ticks": "pct"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "returns cluster near zero, extremes are rare",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s58",
+   "topic": null,
+   "description": "The centre of the pile is the mean — the average return, the drift. For daily returns it is tiny — very close to zero.",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return",
+     "countLabel": "How often",
+     "ticks": "pct",
+     "showMean": true,
+     "meanLabel": "mean (drift)"
+    }
+   },
+   "formula": [
+    {
+     "t": "mean",
+     "c": "p"
+    },
+    {
+     "t": "= average return = drift",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s59",
+   "topic": null,
+   "description": "How wide the pile spreads from that centre is the volatility — the standard deviation, sigma. Narrow pile = calm; wide pile = wild.",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return",
+     "countLabel": "How often",
+     "ticks": "pct",
+     "showMean": true,
+     "showSigma": true
+    }
+   },
+   "formula": [
+    {
+     "t": "σ",
+     "c": "prev"
+    },
+    {
+     "t": "= spread = volatility",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s60",
+   "topic": null,
+   "description": "The edges — far from the mean — are the tails. Rare, but these are the crashes and spikes. Their size is what risk really cares about.",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return",
+     "countLabel": "How often",
+     "ticks": "pct",
+     "showMean": true,
+     "tails": true,
+     "tailK": 2
+    }
+   },
+   "descriptive": [
+    {
+     "t": "tails = rare extreme moves = crash risk",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s61",
+   "topic": null,
+   "description": "Measure distance from the mean in units of sigma, and you can compare any market on one scale. A move of 2σ is notable; 5σ should almost never happen — yet in real markets crashes happen far more often than a bell predicts. That excess is fat tails.",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return",
+     "countLabel": "How often",
+     "ticks": "pct",
+     "showMean": true,
+     "tails": true,
+     "tailK": 2
+    }
+   },
+   "descriptive": [
+    {
+     "t": "normalise by σ → compare markets, spot fat tails",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s62",
+   "topic": "Volatility (σ)",
+   "description": "Volatility is one number: standard deviation, σ. Let’s build it. Take a handful of returns and mark each one’s distance from the mean — the deviation. Some above, some below.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "sigmaCalc",
+    "state": {},
+    "sc": {
+     "values": [
+      0.004,
+      -0.011,
+      0.002,
+      0.014,
+      -0.006
+     ],
+     "mean": 0.0006,
+     "step": "dev"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "deviation = value − mean",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s63",
+   "topic": null,
+   "description": "Above and below would cancel if we just added them. So square each deviation — now all are positive, and big deviations count much more than small ones.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "sigmaCalc",
+    "state": {},
+    "sc": {
+     "values": [
+      0.004,
+      -0.011,
+      0.002,
+      0.014,
+      -0.006
+     ],
+     "mean": 0.0006,
+     "step": "sq"
+    }
+   },
+   "formula": [
+    {
+     "t": "(value − mean)²",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s64",
+   "topic": null,
+   "description": "Average those squares — that average is the variance. It measures spread, but in squared units.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "sigmaCalc",
+    "state": {},
+    "sc": {
+     "values": [
+      0.004,
+      -0.011,
+      0.002,
+      0.014,
+      -0.006
+     ],
+     "mean": 0.0006,
+     "step": "avg"
+    }
+   },
+   "formula": [
+    {
+     "t": "variance",
+     "c": "ink"
+    },
+    {
+     "t": "= average of squares (÷ n)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s65",
+   "topic": null,
+   "description": "Take the square root to get back to normal units. That is σ — the standard deviation, the typical distance a return sits from the mean. That is volatility.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "sigmaCalc",
+    "state": {},
+    "sc": {
+     "values": [
+      0.004,
+      -0.011,
+      0.002,
+      0.014,
+      -0.006
+     ],
+     "mean": 0.0006,
+     "step": "root"
+    }
+   },
+   "formula": [
+    {
+     "t": "σ",
+     "c": "prev"
+    },
+    {
+     "t": "= √variance = typical distance",
+     "c": "ink"
+    }
+   ],
+   "codeNote": {
+    "python": "sigma = np.std(returns)",
+    "explain": "np.std divides by n by default (ddof=0). Pass ddof=1 for the sample estimate, which divides by n − 1."
+   }
+  },
+  {
+   "id": "s66",
+   "topic": null,
+   "description": "Now normalise: divide every return by σ. This re-expresses each move in units of volatility instead of raw size. A return becomes ‘how many σ from the mean’ — a z-score.",
+   "data": "returns",
+   "transform": "zscore",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -4,
+      4
+     ],
+     "mean": 0.0,
+     "sigma": 1.0,
+     "xLabel": "Return in σ units (z)",
+     "countLabel": "How often",
+     "showMean": true,
+     "showSigma": true
+    }
+   },
+   "formula": [
+    {
+     "t": "z",
+     "c": "ink"
+    },
+    {
+     "t": "= (return − mean) ÷ σ",
+     "c": "prev"
+    }
+   ],
+   "codeNote": {
+    "python": "z = (returns - returns.mean()) / returns.std()",
+    "explain": "Centre, then scale by volatility."
+   }
+  },
+  {
+   "id": "s67",
+   "topic": null,
+   "description": "Why bother? Two reasons. Every market now sits on one scale — a 3σ move means the same everywhere. And extremes are readable: past ±2σ is rare, past ±5σ should almost never happen — when it does often, that’s fat tails.",
+   "data": "returns",
+   "transform": "zscore",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -4,
+      4
+     ],
+     "mean": 0.0,
+     "sigma": 1.0,
+     "xLabel": "Return in σ units (z)",
+     "countLabel": "How often",
+     "showMean": true,
+     "tails": true,
+     "tailK": 2
+    }
+   },
+   "descriptive": [
+    {
+     "t": "one scale for all markets; tails become comparable",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s68",
+   "topic": "Recap: distribution",
+   "description": "So: returns over time → drop time, stack by size → a bell. Centre = drift, width = volatility, edges = tail risk. One shape holds a market’s whole character.",
+   "data": "returns",
+   "transform": "none",
+   "render": {
+    "mode": "histogram",
+    "state": {},
+    "hist": {
+     "bins": 31,
+     "range": [
+      -0.0437,
+      0.0451
+     ],
+     "mean": 0.000692,
+     "sigma": 0.01109,
+     "xLabel": "Daily log return",
+     "countLabel": "How often",
+     "ticks": "pct",
+     "showMean": true,
+     "showSigma": true
+    }
+   }
+  },
+  {
+   "id": "s69",
+   "topic": "Correlation",
+   "description": "One asset has a distribution. But you never hold just one — a portfolio is many. The new question: do two assets move together, or apart?",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "scatter",
+    "state": {},
+    "sc2": {
+     "rho": 0.0,
+     "n": 70,
+     "colorAxes": true,
+     "label1": "Asset A return",
+     "label2": "Asset B return"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "do two assets move together?",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s70",
+   "topic": null,
+   "description": "How do we even plot two stocks at once? Each DAY gives two numbers — A’s return and B’s return. Pair them: A across (amber), B up (blue). That pairing is one dot.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "pair",
+     "sigA": 1.2,
+     "sigB": 1.2
+    }
+   },
+   "descriptive": [
+    {
+     "t": "one day = (A return, B return) = one dot",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s71",
+   "topic": null,
+   "description": "Every day becomes a dot at its own (A, B). A dot isn’t ‘an A’ or ‘a B’ — it’s a day, belonging to both. Stack all the days and a cloud appears.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "raw",
+     "sigA": 1.2,
+     "sigB": 1.2,
+     "grow": true
+    }
+   },
+   "descriptive": [
+    {
+     "t": "each dot = one day, using both returns",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s72",
+   "topic": null,
+   "description": "When both rise together, dots line up bottom-left to top-right — positive. If one rises as the other falls, they slope the other way — negative. A shapeless blob means unrelated.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "scatter",
+    "state": {},
+    "sc2": {
+     "rho": 0.85,
+     "n": 80,
+     "colorAxes": true,
+     "showLabel": true,
+     "label1": "Asset A return",
+     "label2": "Asset B return"
+    }
+   }
+  },
+  {
+   "id": "s73",
+   "topic": null,
+   "description": "A distinction that trips everyone up. Deviation is per-day: how far ONE day sits from the mean, with a sign. Sigma is the whole asset’s typical deviation — one positive number. Deviation is the daily signal; sigma is the yardstick.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "scatter",
+    "state": {},
+    "sc2": {
+     "rho": 0.85,
+     "n": 80,
+     "colorAxes": true,
+     "devDot": 12,
+     "label1": "Asset A return",
+     "label2": "Asset B return"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "deviation = one day, signed",
+     "c": "p"
+    },
+    {
+     "t": " • ",
+     "c": "ink"
+    },
+    {
+     "t": "sigma = overall size",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s74",
+   "topic": null,
+   "description": "Covariance. Pick one day: it has two deviations — how far A sat from meanA (amber), how far B from meanB (blue). Multiply them.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "scatter",
+    "state": {},
+    "sc2": {
+     "rho": 0.85,
+     "n": 80,
+     "colorAxes": true,
+     "devDot": 12,
+     "label1": "Asset A return",
+     "label2": "Asset B return"
+    }
+   },
+   "formula": [
+    {
+     "t": "(A−meanA)",
+     "c": "p"
+    },
+    {
+     "t": "×",
+     "c": "ink"
+    },
+    {
+     "t": "(B−meanB)",
+     "c": "prev"
+    }
+   ]
+  },
+  {
+   "id": "s75",
+   "topic": null,
+   "description": "The product is an area. Same sign → positive (they agreed that day); opposite → negative. The sign asks: did they move the same way?",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "scatter",
+    "state": {},
+    "sc2": {
+     "rho": 0.85,
+     "n": 80,
+     "colorAxes": true,
+     "product1": 12,
+     "label1": "Asset A return",
+     "label2": "Asset B return"
+    }
+   },
+   "formula": [
+    {
+     "t": "same sign → +",
+     "c": "ink"
+    },
+    {
+     "t": " • ",
+     "c": "ink"
+    },
+    {
+     "t": "opposite → −",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s76",
+   "topic": null,
+   "description": "Every day at once: green where they agreed, red where they disagreed. Mostly green = they move together. Average all the products — that average is the covariance.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "scatter",
+    "state": {},
+    "sc2": {
+     "rho": 0.85,
+     "n": 80,
+     "colorAxes": true,
+     "products": true,
+     "label1": "Asset A return",
+     "label2": "Asset B return"
+    }
+   },
+   "formula": [
+    {
+     "t": "cov",
+     "c": "ink"
+    },
+    {
+     "t": "= average of ",
+     "c": "ink"
+    },
+    {
+     "t": "(A−meanA)",
+     "c": "p"
+    },
+    {
+     "t": "×",
+     "c": "ink"
+    },
+    {
+     "t": "(B−meanB)",
+     "c": "prev"
+    }
+   ],
+   "codeNote": {
+    "python": "cov = np.mean((A-A.mean())*(B-B.mean()))",
+    "explain": "Daily deviations multiplied, then averaged."
+   }
+  },
+  {
+   "id": "s77",
+   "topic": null,
+   "description": "Watch the cloud build — A swings wider than B, because sigmaA is bigger than sigmaB. The cloud stretches along A. That skew IS the differing sigma.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "raw",
+     "sigA": 1.9,
+     "sigB": 0.6,
+     "grow": true
+    }
+   },
+   "formula": [
+    {
+     "t": "σA",
+     "c": "p"
+    },
+    {
+     "t": " > ",
+     "c": "ink"
+    },
+    {
+     "t": "σB",
+     "c": "prev"
+    },
+    {
+     "t": "  → cloud skews along A",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s78",
+   "topic": null,
+   "description": "To compare fairly, divide each axis by its own sigma. The wide A-direction squeezes, the narrow B stretches, until the cloud is balanced.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "level",
+     "sigA": 1.9,
+     "sigB": 0.6
+    }
+   },
+   "formula": [
+    {
+     "t": "A ÷ σA",
+     "c": "p"
+    },
+    {
+     "t": " , ",
+     "c": "ink"
+    },
+    {
+     "t": "B ÷ σB",
+     "c": "prev"
+    }
+   ],
+   "descriptive": [
+    {
+     "t": "σ levels the axes to one scale",
+     "c": "ink"
+    }
+   ],
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 6: Inner products",
+    "note": "Volatility is a norm; dividing by σ rescales the geometry. Correlation is the cosine of the angle between centered return vectors."
+   }
+  },
+  {
+   "id": "s79",
+   "topic": null,
+   "description": "The levelled cloud still leans along the diagonal. That lean is what covariance detected: the two tend to move together. The green line is the principal direction — once both axes share one scale, it always runs along the diagonal.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "tilt",
+     "sigA": 1.9,
+     "sigB": 0.6
+    }
+   },
+   "descriptive": [
+    {
+     "t": "covariance = moving together • sigma = the scale",
+     "c": "ink"
+    }
+   ],
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 3: Linear maps",
+    "note": "The covariance matrix is a linear operator — it transforms space. Its tilt is the action of that operator."
+   }
+  },
+  {
+   "id": "s79b",
+   "topic": null,
+   "description": "So where does correlation live? Not in the angle — after levelling, the line always sits on the diagonal. Correlation, written ρ (rho), is how TIGHTLY the dots hug that line: near ±1 a thin streak, near 0 a round blob.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "tilt",
+     "sigA": 1.9,
+     "sigB": 0.6
+    }
+   },
+   "descriptive": [
+    {
+     "t": "ρ (rho) = how tightly the cloud hugs its line",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s80",
+   "topic": null,
+   "description": "Now turn the axes so the new horizontal runs along that diagonal — every point rotates by the same angle. In these new coordinates the cloud is long and thin: the long side holds the movement the two share, the short side what’s left. The thinner it is, the higher ρ — measured exactly by covariance ÷ (σA × σB).",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "rotate",
+     "sigA": 1.9,
+     "sigB": 0.6
+    }
+   },
+   "formula": [
+    {
+     "t": "ρ",
+     "c": "ink"
+    },
+    {
+     "t": "= cov ÷ (",
+     "c": "ink"
+    },
+    {
+     "t": "σA",
+     "c": "p"
+    },
+    {
+     "t": "×",
+     "c": "ink"
+    },
+    {
+     "t": "σB",
+     "c": "prev"
+    },
+    {
+     "t": ")",
+     "c": "ink"
+    }
+   ],
+   "codeNote": {
+    "python": "rho = cov / (A.std() * B.std())",
+    "explain": "Divide covariance by both volatilities → -1..+1."
+   }
+  },
+  {
+   "id": "s81",
+   "topic": null,
+   "description": "That rotation onto the cloud’s own natural axes is Principal Component Analysis. The long axis is where the portfolio varies most. You’ve seen its heart; we’ll build it fully later.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "rotate",
+     "sigA": 1.9,
+     "sigB": 0.6
+    }
+   },
+   "descriptive": [
+    {
+     "t": "natural axes = principal components (PCA)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s81b",
+   "topic": null,
+   "description": "That tightness is one number per pair: their correlation. Shrink the whole cloud down to that value and it becomes a single cell. Do it for every pair and the cells form a grid.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "matrix": [
+      [
+       1.0,
+       0.8,
+       -0.3,
+       0.1
+      ],
+      [
+       0.8,
+       1.0,
+       -0.2,
+       0.0
+      ],
+      [
+       -0.3,
+       -0.2,
+       1.0,
+       0.6
+      ],
+      [
+       0.1,
+       0.0,
+       0.6,
+       1.0
+      ]
+     ],
+     "reveal": 2
+    }
+   },
+   "descriptive": [
+    {
+     "t": "one pair → one number → one cell",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s82",
+   "topic": null,
+   "description": "+1 lockstep, −1 opposite, 0 unrelated — one clean number per pair. A portfolio has many pairs, so lay them in a grid. Start with A vs itself: 1.00 on the diagonal.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "matrix": [
+      [
+       1.0,
+       0.8,
+       -0.3,
+       0.1
+      ],
+      [
+       0.8,
+       1.0,
+       -0.2,
+       0.0
+      ],
+      [
+       -0.3,
+       -0.2,
+       1.0,
+       0.6
+      ],
+      [
+       0.1,
+       0.0,
+       0.6,
+       1.0
+      ]
+     ],
+     "reveal": 1
+    }
+   },
+   "descriptive": [
+    {
+     "t": "each cell = correlation of a pair",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s83",
+   "topic": null,
+   "description": "Fill each pair in turn — A–B positive (green), A–C negative (red). Row by row the grid compiles.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "matrix": [
+      [
+       1.0,
+       0.8,
+       -0.3,
+       0.1
+      ],
+      [
+       0.8,
+       1.0,
+       -0.2,
+       0.0
+      ],
+      [
+       -0.3,
+       -0.2,
+       1.0,
+       0.6
+      ],
+      [
+       0.1,
+       0.0,
+       0.6,
+       1.0
+      ]
+     ],
+     "reveal": 7
+    }
+   }
+  },
+  {
+   "id": "s84",
+   "topic": null,
+   "description": "The full heatmap: green = together, red = apart, pale = unrelated. Diagonal always 1, symmetric across it. Hold low/negative pairs and swings cancel — diversification, and this is how you spot it.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "matrix": [
+      [
+       1.0,
+       0.8,
+       -0.3,
+       0.1
+      ],
+      [
+       0.8,
+       1.0,
+       -0.2,
+       0.0
+      ],
+      [
+       -0.3,
+       -0.2,
+       1.0,
+       0.6
+      ],
+      [
+       0.1,
+       0.0,
+       0.6,
+       1.0
+      ]
+     ]
+    }
+   },
+   "descriptive": [
+    {
+     "t": "low/negative pairs → diversification → less risk",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s85",
+   "topic": "Recap: correlation",
+   "description": "Pair returns by day → multiply deviations = covariance (do they move together?) → ÷ both sigmas (level the axes) = correlation (how tightly) → a heatmap of every pair. The map of how a portfolio hangs together.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "matrix": [
+      [
+       1.0,
+       0.8,
+       -0.3,
+       0.1
+      ],
+      [
+       0.8,
+       1.0,
+       -0.2,
+       0.0
+      ],
+      [
+       -0.3,
+       -0.2,
+       1.0,
+       0.6
+      ],
+      [
+       0.1,
+       0.0,
+       0.6,
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s86",
+   "topic": "Building a portfolio",
+   "description": "The heatmap showed correlations. Its cousin, the covariance matrix, keeps the raw covariances — each asset’s variance on the diagonal, each pair’s covariance off it. This grid is the engine of portfolio risk.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ],
+     "matrix": [
+      [
+       0.048,
+       0.021,
+       -0.006
+      ],
+      [
+       0.021,
+       0.031,
+       0.004
+      ],
+      [
+       -0.006,
+       0.004,
+       0.019
+      ]
+     ],
+     "scale": 0.05,
+     "digits": 3
+    }
+   },
+   "descriptive": [
+    {
+     "t": "covariance matrix: variances on the diagonal, covariances off it",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s87",
+   "topic": null,
+   "description": "A portfolio is a set of weights — how much of each asset you hold. Its return is just the weighted average of the parts. Simple.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ],
+     "matrix": [
+      [
+       0.048,
+       0.021,
+       -0.006
+      ],
+      [
+       0.021,
+       0.031,
+       0.004
+      ],
+      [
+       -0.006,
+       0.004,
+       0.019
+      ]
+     ],
+     "scale": 0.05,
+     "digits": 3
+    }
+   },
+   "formula": [
+    {
+     "t": "portfolio return",
+     "c": "ink"
+    },
+    {
+     "t": " = w₁µ₁ + w₂µ₂ + …",
+     "c": "ink"
+    }
+   ],
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 1–3: Vector spaces",
+    "note": "These weights are a vector; all possible portfolios form a vector space. w lives in Rⁿ."
+   }
+  },
+  {
+   "id": "s88",
+   "topic": null,
+   "description": "But risk is not the weighted average. Because assets co-move, you must combine every pair’s covariance, scaled by both weights. That’s the covariance matrix squeezed between the weights — and it’s why diversification works.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ],
+     "matrix": [
+      [
+       0.048,
+       0.021,
+       -0.006
+      ],
+      [
+       0.021,
+       0.031,
+       0.004
+      ],
+      [
+       -0.006,
+       0.004,
+       0.019
+      ]
+     ],
+     "scale": 0.05,
+     "digits": 3
+    }
+   },
+   "formula": [
+    {
+     "t": "portfolio variance",
+     "c": "ink"
+    },
+    {
+     "t": " = Σ wᵢ wⱼ cov(i,j)",
+     "c": "prev"
+    }
+   ],
+   "codeNote": {
+    "python": "var = w @ cov_matrix @ w",
+    "explain": "Weights times covariance matrix times weights."
+   }
+  },
+  {
+   "id": "s89",
+   "topic": null,
+   "description": "Negative and low covariances pull that sum DOWN — pairs that move apart cancel each other’s swings. So a mix can be less risky than either asset alone. That’s the mathematical heart of diversification.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "heatmap",
+    "state": {},
+    "hm": {
+     "labels": [
+      "A",
+      "B",
+      "C"
+     ],
+     "matrix": [
+      [
+       0.048,
+       0.021,
+       -0.006
+      ],
+      [
+       0.021,
+       0.031,
+       0.004
+      ],
+      [
+       -0.006,
+       0.004,
+       0.019
+      ]
+     ],
+     "scale": 0.05,
+     "digits": 3
+    }
+   },
+   "descriptive": [
+    {
+     "t": "off-diagonal covariances lower total risk",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s90",
+   "topic": null,
+   "description": "Now try many possible mixes of these three assets. Each set of weights gives one portfolio with a risk and a return — plot it: risk across, return up. Hundreds of mixes fill a cloud.",
+   "data": "frontier",
+   "transform": "none",
+   "render": {
+    "mode": "frontier",
+    "state": {},
+    "fr": {
+     "showCloud": true
+    }
+   },
+   "descriptive": [
+    {
+     "t": "each dot = one portfolio (a set of weights)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s91",
+   "topic": null,
+   "description": "The cloud has an edge. Its upper-left boundary is the efficient frontier: for each level of risk, the highest return any mix can reach. The lower part of the edge (dashed) is not efficient — a mix directly above it earns more for the same risk.",
+   "data": "frontier",
+   "transform": "none",
+   "render": {
+    "mode": "frontier",
+    "state": {},
+    "fr": {
+     "showCloud": true,
+     "showCurve": true
+    }
+   },
+   "descriptive": [
+    {
+     "t": "efficient frontier = best return for each level of risk",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s92",
+   "topic": null,
+   "description": "One special point: the leftmost tip — the minimum-variance mix. Because the assets don’t move in lockstep, it sits LEFT of every single asset: the blend is calmer than anything in it.",
+   "data": "frontier",
+   "transform": "none",
+   "render": {
+    "mode": "frontier",
+    "state": {},
+    "fr": {
+     "showCurve": true,
+     "showAssets": true,
+     "highlight": "min"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "min-variance portfolio: calmer than its parts",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s93",
+   "topic": null,
+   "description": "And the best risk-adjusted point — the highest return per unit of risk, the maximum Sharpe ratio (here with a 0% risk-free rate). This is what Markowitz’s portfolio theory chases: not the biggest return, but the best return for the risk taken.",
+   "data": "frontier",
+   "transform": "none",
+   "render": {
+    "mode": "frontier",
+    "state": {},
+    "fr": {
+     "showCurve": true,
+     "highlight": "best"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "best risk-adjusted mix (the Markowitz idea)",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s94",
+   "topic": "Recap: portfolios",
+   "description": "Returns → covariance matrix → squeeze between weights for portfolio risk → every mix forms a cloud → its efficient edge is the frontier. Choosing a point on it is choosing your risk-return trade-off.",
+   "data": "frontier",
+   "transform": "none",
+   "render": {
+    "mode": "frontier",
+    "state": {},
+    "fr": {
+     "showCloud": true,
+     "showCurve": true,
+     "highlight": "best"
+    }
+   }
+  },
+  {
+   "id": "s95",
+   "topic": "PCA",
+   "description": "Remember the rotation that found the cloud’s natural axes? It had a name: Principal Component Analysis. Now we use it — and extend it past two assets.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "stage": "rotate",
+     "sigA": 1.9,
+     "sigB": 0.6
+    }
+   },
+   "descriptive": [
+    {
+     "t": "the rotation had a name: PCA",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s96",
+   "topic": null,
+   "description": "A portfolio of many assets scatters in many dimensions — one axis per stock. But they move together, so most of that scatter isn’t independent. PCA asks: what few underlying directions explain most of the movement?",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "sigA": 1.6,
+     "sigB": 0.8,
+     "stage": "tilt",
+     "scale": "raw"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "find the hidden directions the whole portfolio moves along",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s97",
+   "topic": null,
+   "description": "The first principal component is the cloud’s long axis — the single direction capturing the most variance. The second is perpendicular to it, capturing what’s left.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaCloud",
+    "state": {},
+    "p3": {
+     "rho": 0.8,
+     "sigA": 1.6,
+     "sigB": 0.8,
+     "stage": "tilt",
+     "scale": "raw",
+     "pc2": true
+    }
+   },
+   "descriptive": [
+    {
+     "t": "PC1 = most variance • PC2 = the leftover, perpendicular",
+     "c": "ink"
+    }
+   ],
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 5: Eigenvalues & eigenvectors",
+    "note": "PC1 and PC2 are eigenvectors of the covariance matrix: directions it only stretches, never rotates. A·v = λv."
+   }
+  },
+  {
+   "id": "s98",
+   "topic": null,
+   "description": "Here is the payoff. After rotating onto those axes, the variance splits cleanly — most of it lies along PC1, a little along PC2. Two correlated stocks are really ‘mostly one number’.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaBars",
+    "state": {},
+    "pcb": {
+     "values": [
+      0.939,
+      0.061
+     ],
+     "labels": [
+      "PC1",
+      "PC2"
+     ]
+    }
+   },
+   "descriptive": [
+    {
+     "t": "one direction explains most of the movement",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s99",
+   "topic": null,
+   "description": "Scale it up. A 500-stock market might be driven by a handful of directions — PC1 is often ‘the whole market moving together’, the next few are sectors. PCA compresses hundreds of assets into a few real drivers.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaBars",
+    "state": {},
+    "pcb": {
+     "values": [
+      0.62,
+      0.16,
+      0.09,
+      0.05,
+      0.03
+     ],
+     "labels": [
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+     ],
+     "caption": "illustrative numbers"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "500 stocks → a few underlying factors",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s100",
+   "topic": null,
+   "description": "The maths bridge: those principal directions are the eigenvectors of the covariance matrix you already built, and each one’s eigenvalue is the variance along it. The rotation you watched IS that decomposition.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaBars",
+    "state": {},
+    "pcb": {
+     "values": [
+      0.62,
+      0.16,
+      0.09,
+      0.05,
+      0.03
+     ],
+     "labels": [
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+     ],
+     "caption": "illustrative numbers"
+    }
+   },
+   "formula": [
+    {
+     "t": "principal components",
+     "c": "ink"
+    },
+    {
+     "t": " = eigenvectors of the covariance matrix",
+     "c": "ink"
+    }
+   ],
+   "codeNote": {
+    "python": "vals, vecs = np.linalg.eigh(cov_matrix)",
+    "explain": "eigh is built for symmetric matrices: real eigenvalues (ascending) and orthonormal eigenvectors. Each eigenvalue is the variance along its direction."
+   },
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 7: Spectral Theorem",
+    "note": "Because the covariance matrix is symmetric, the Spectral Theorem guarantees real eigenvalues and orthogonal eigenvectors — exactly why PCA’s axes are perpendicular. This theorem IS why PCA works."
+   }
+  },
+  {
+   "id": "s101",
+   "topic": null,
+   "description": "One honest caveat: PC1 is usually ‘the market’, but PC2, PC3 don’t always map to clean real-world stories. They are statistical directions of variance — powerful, but not always interpretable.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaBars",
+    "state": {},
+    "pcb": {
+     "values": [
+      0.62,
+      0.16,
+      0.09,
+      0.05,
+      0.03
+     ],
+     "labels": [
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+     ],
+     "caption": "illustrative numbers"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "statistical directions, not always tidy stories",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s102",
+   "topic": "Recap: PCA",
+   "description": "Covariance matrix → its natural axes (PCA) → most of a portfolio’s variance lives in a few directions. Correlation compared two assets; PCA finds the hidden drivers across many.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaBars",
+    "state": {},
+    "pcb": {
+     "values": [
+      0.62,
+      0.16,
+      0.09,
+      0.05,
+      0.03
+     ],
+     "labels": [
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+     ],
+     "caption": "illustrative numbers"
+    }
+   }
+  },
+  {
+   "id": "s103",
+   "topic": "Linear algebra bridge",
+   "description": "Everything you just saw has a home in pure linear algebra. Let’s connect the journey to the formal maths — the language of Axler’s Linear Algebra Done Right.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "linTransform",
+    "state": {},
+    "lt": {
+     "stage": "vectors"
+    }
+   },
+   "descriptive": [
+    {
+     "t": "the applied shadow of pure structure",
+     "c": "ink"
+    }
+   ]
+  },
+  {
+   "id": "s104",
+   "topic": null,
+   "description": "A matrix is not a grid of numbers — it is a linear map: a function that transforms space. Watch it act on a fan of vectors. Most get rotated AND stretched, pushed off their original direction.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "linTransform",
+    "state": {},
+    "lt": {
+     "stage": "vectors"
+    }
+   },
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 3: Linear maps",
+    "note": "A linear map T sends vectors to vectors, preserving addition and scaling. The matrix is just its coordinates."
+   }
+  },
+  {
+   "id": "s105",
+   "topic": null,
+   "description": "But some special vectors resist rotation. Apply the matrix and they stay on their own line — only stretched or shrunk, never turned. These are eigenvectors. The stretch factor is the eigenvalue.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "linTransform",
+    "state": {},
+    "lt": {
+     "stage": "eigen"
+    }
+   },
+   "formula": [
+    {
+     "t": "A·v",
+     "c": "p"
+    },
+    {
+     "t": " = ",
+     "c": "ink"
+    },
+    {
+     "t": "λ·v",
+     "c": "prev"
+    }
+   ],
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 5: Eigenvalues",
+    "note": "v is an eigenvector, λ its eigenvalue: the matrix acts on v as pure scaling. Av = λv."
+   }
+  },
+  {
+   "id": "s106",
+   "topic": null,
+   "description": "Your covariance matrix is exactly such an operator, and it is symmetric. That symmetry is special: it guarantees real eigenvalues and a full set of perpendicular (orthonormal) eigenvectors. That guarantee is the Spectral Theorem.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "linTransform",
+    "state": {},
+    "lt": {
+     "stage": "eigen"
+    }
+   },
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 7: Spectral Theorem",
+    "note": "Symmetric (self-adjoint) operators have an orthonormal basis of eigenvectors with real eigenvalues. This is WHY PCA’s axes are always perpendicular."
+   }
+  },
+  {
+   "id": "s107",
+   "topic": null,
+   "description": "So PCA was the Spectral Theorem all along: rotating onto the covariance matrix’s orthogonal eigenvectors, ranked by eigenvalue (variance). Correlation was the cosine of an angle between return vectors (an inner product). Volatility was a length (a norm, scaled by 1/√n). The intuition and the proofs are the same object.",
+   "data": "prices",
+   "transform": "none",
+   "render": {
+    "mode": "pcaBars",
+    "state": {},
+    "pcb": {
+     "values": [
+      0.62,
+      0.16,
+      0.09,
+      0.05,
+      0.03
+     ],
+     "labels": [
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+     ],
+     "caption": "illustrative numbers"
+    }
+   },
+   "formalNote": {
+    "book": "Axler",
+    "ref": "Ch 6 & 7",
+    "note": "Corr = cosine of angle between centered return vectors (inner product). Vol = norm. PCA = spectral decomposition. Verify each in your own Python."
+   },
+   "descriptive": [
+    {
+     "t": "intuition and proof, the same structure",
+     "c": "ink"
+    }
+   ]
+  }
+ ]
+}

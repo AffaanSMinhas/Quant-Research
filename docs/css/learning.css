@@ -1,0 +1,140 @@
+:root {
+  --paper: #F7FAFC;
+  --ink: #17150F;
+  --line: #17150F;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --shadow-soft: 0 2px 14px rgba(23,21,15,0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: "Open Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage { position: fixed; inset: 0; overflow: hidden; }
+#stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* narration */
+.scene-text {
+  position: fixed; top: 3rem; transition: opacity .3s ease; left: 50%; transform: translateX(-50%); z-index: 15;
+  width: min(46ch, 58vw); text-align: center; font-weight: 400;
+  font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.9;
+  letter-spacing: 0.12em; word-spacing: 0.16em; pointer-events: none;
+}
+
+/* assembling formula */
+.formula-line {
+  position: fixed; top: calc(3rem + 6.2em); left: 50%; transform: translateX(-50%); z-index: 15;
+  display: flex; gap: 0.12em; align-items: baseline;
+  font-family: "Fraunces", Georgia, serif; font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 600; opacity: 0; transition: opacity 0.4s var(--ease); pointer-events: none;
+}
+.formula-line.show { opacity: 1; }
+.formula-line .ftok { display: inline-block; opacity: 0; transform: translateY(-8px) scale(0.9); animation: pop 0.5s var(--ease) forwards; }
+@keyframes pop { to { opacity: 1; transform: translateY(0) scale(1); } }
+.formula-line.generalize .ftok { opacity: 1; animation: gen 0.7s var(--ease) forwards; }
+@keyframes gen { 0%{opacity:1;transform:scale(1)} 45%{opacity:1;transform:scale(1.18);text-shadow:0 0 14px rgba(23,21,15,.35);color:#000} 100%{opacity:1;transform:scale(1);color:#000} }
+.formula-line.stay-black .ftok { animation: none; opacity: 1; transform: none; color: #000 !important; }
+
+/* python code note (top-right) */
+.code-note {
+  position: fixed; right: clamp(1.5rem,4vw,3rem); top: 2rem; z-index: 16;
+  width: min(300px, 26vw); background: var(--paper);
+  border: 1.5px solid var(--line); border-radius: 4px; box-shadow: var(--shadow-soft);
+  padding: 1rem 1.2rem; opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.code-note.show { opacity: 1; transform: translateY(0); }
+.code-note .code-head { font-family: "Fraunces", serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; opacity: .55; margin-bottom: .5rem; }
+.code-note .code-py { font-family: "JetBrains Mono", monospace; font-size: .9rem; line-height: 1.5; background: rgba(23,21,15,.04); border-radius: 3px; padding: .6rem .8rem; margin: 0 0 .6rem; white-space: pre-wrap; }
+.code-note .code-explain { font-size: .85rem; line-height: 1.6; opacity: .75; }
+
+/* persistent topic label (top-left) */
+.topic-label {
+  position: fixed; top: 2rem; left: 2rem; z-index: 18;
+  font-family: "Fraunces", serif; font-weight: 600; font-size: 1.05rem;
+  letter-spacing: .02em; opacity: 0; transition: opacity .4s var(--ease);
+  border-bottom: 2px solid var(--ink); padding-bottom: 2px;
+}
+.topic-label.show { opacity: 1; }
+
+/* navigation: topic menu + step buttons (bottom-left) */
+.controls {
+  position: fixed; bottom: 1.6rem; left: 2rem; z-index: 19;
+  display: flex; align-items: center; gap: .8rem;
+}
+.controls button {
+  font-family: "Fraunces", serif; font-weight: 500; font-size: .95rem;
+  background: var(--paper); color: var(--ink); border: 1.5px solid var(--line);
+  border-radius: 3px; padding: .45rem 1rem; cursor: pointer; box-shadow: var(--shadow-soft);
+}
+.controls button:hover:not(:disabled) { background: rgba(23,21,15,.06); }
+.controls button:disabled { opacity: .35; cursor: default; }
+.stepper { display: flex; align-items: center; gap: .5rem; }
+.stepper button { padding: .45rem .75rem; }
+.counter { font-size: .85rem; opacity: .65; min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.topic-menu {
+  position: absolute; bottom: 3.2rem; left: 0;
+  display: none; flex-direction: column; gap: .3rem;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 4px;
+  padding: .6rem; box-shadow: var(--shadow-soft); max-height: 50vh; overflow-y: auto; min-width: 14rem;
+  scrollbar-width: thin; scrollbar-color: rgba(23,21,15,.3) transparent;
+}
+.topic-menu.open { display: flex; }
+.controls .topic-menu button {
+  font-family: "Open Sans", sans-serif; font-size: .9rem; text-align: left;
+  background: none; border: none; box-shadow: none; padding: .4rem .6rem; border-radius: 3px;
+}
+
+/* link back to the overview page (top-left, above the topic label) */
+.home-link {
+  position: fixed; top: .8rem; left: 2rem; z-index: 18;
+  font-size: .85rem; color: var(--ink); opacity: .6; text-decoration: none;
+}
+.home-link:hover { opacity: 1; text-decoration: underline; }
+
+.noscript { position: fixed; top: 40%; width: 100%; text-align: center; }
+
+/* progress */
+.progress { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 15; }
+#progress-fill { height: 100%; width: 0%; background: var(--ink); transition: width .6s var(--ease); }
+
+/* descriptive (plain-English) formula line, sits above the symbolic one */
+.descriptive-line {
+  position: fixed; top: calc(3rem + 7.8em); left: 50%; transform: translateX(-50%); z-index: 15;
+  display: flex; gap: 0.35em; align-items: baseline; flex-wrap: wrap; justify-content: center;
+  font-family: "Open Sans", sans-serif; font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 600; max-width: 60vw; text-align: center;
+  opacity: 0; transition: opacity 0.4s var(--ease); pointer-events: none;
+}
+.descriptive-line.show { opacity: 1; }
+.descriptive-line .dtok { display: inline-block; }
+.descriptive-line .dtok.pulse { animation: dpulse 0.8s var(--ease); }
+@keyframes dpulse { 0%{transform:scale(1)} 40%{transform:scale(1.15)} 100%{transform:scale(1)} }
+/* push the symbolic formula down a bit when descriptive is present */
+.formula-line.with-desc { top: calc(3rem + 10em); }
+
+
+/* Axler / formal-maths note — bottom-left, muted, scholarly */
+.formal-note {
+  position: fixed; left: 2rem; bottom: 5.2rem; z-index: 16; max-width: 300px;
+  background: rgba(247,250,252,0.96); border: 1.5px solid var(--line); border-left: 3px solid #7a6f5d;
+  border-radius: 4px; padding: .7rem .85rem; box-shadow: var(--shadow-soft);
+  opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .4s var(--ease);
+  pointer-events: none; font-family: "Open Sans", sans-serif;
+}
+.formal-note.show { opacity: 1; transform: translateY(0); }
+.formal-head { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #7a6f5d; font-weight: 700; }
+.formal-ref { font-family: "Fraunces", Georgia, serif; font-size: .95rem; font-weight: 600; color: var(--ink); margin: .15rem 0 .3rem; }
+.formal-body { font-size: .82rem; line-height: 1.4; color: rgba(23,21,15,.8); }
+@media (max-width: 760px) {
+  .code-note, .formal-note { display: none; }
+  .scene-text { width: 86vw; letter-spacing: .04em; }
+  .descriptive-line { max-width: 90vw; }
+  .controls { left: 1rem; bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formula-line .ftok, .formula-line.generalize .ftok, .descriptive-line .dtok.pulse { animation: none; opacity: 1; transform: none; }
+}
